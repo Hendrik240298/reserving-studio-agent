@@ -1,0 +1,28 @@
+paths:
+  results: results/
+  plots: plots/
+  data: data/
+  sessions: sessions/
+first date: 1900
+last date: "December 2006"
+segment: quarterly
+granularity: quarterly
+workflow:
+  dataset: quarterly
+  quarterly_premium_csv: data/quarterly_premium.csv
+  input:
+    claims:
+      source: csv
+      path: data/quarterly_granular_claims.csv
+      values_are_cumulative: true
+    premium:
+      source: csv
+      path: data/quarterly_premium.csv
+session:
+  path: sessions/quarterly.yml
+ai:
+  final_reports:
+    path: chats
+  chat_logging:
+    enabled: true
+    path: chats

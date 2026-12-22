@@ -1,0 +1,11 @@
+/.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+/results/
+/plots/
+/sessions/
+/chats/
+/harness/artifacts/*
+!/harness/artifacts/.gitkeep
