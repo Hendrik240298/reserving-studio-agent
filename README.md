@@ -1,25 +1,51 @@
-# Reserving Studio Agent
+# Reserving Studio Agent: An AI agent for actuarial reserving
 
-A harness for reproducible actuarial reserving reviews. Deterministic Python tools calculate the evidence; the agent helps choose tools and explain the outputs. A report is not approval to change a reserving basis or book reserves.
+**The vision is to give actuaries everything they need to make reserving decisions they can stand behind.**
 
-## Quickstart
+Routine work should already be done when the actuary needs it. AI and automation should prepare the evidence, run the established checks, and bring the results directly to the actuary. **The actuary decides where to dig deeper. The agent brings them the evidence and analysis to do it.**
 
-From the repository root, create a virtual environment with `python -m venv .venv` and activate it using your platform's activation command. The baseline was verified with Python 3.14.
+That means spending less of the close assembling files, rerunning standard comparisons, or recovering last quarter's reasoning. It also makes room for questions that were worth asking all along but took too much work to pursue. The actuary sets the direction and makes the call.
+
+## What that could look like during a close
+
+The actuary starts with the movements that matter: *Which segments developed differently from what we expected?* A follow-up should be as straightforward as asking whether the movement is concentrated in a few claims or spread across the book. With the right data, the agent should be able to bring back the evidence, run an alternative scenario, and show whether the result is material to the estimate. Where the data can't distinguish between explanations, the answer should say so.
+
+The reserving engine calculates the results. The agent runs the tools and brings back work the actuary can inspect and reproduce. A comparison can be ready before it is requested, but the actuary still decides what it means and whether to change the selected basis.
+
+## What works today
+
+The public repository contains the reserving tools and review workflows. You can run them directly in Python or use them from an AI workspace that can run local commands.
+
+| If you want to… | The tools can… |
+| --- | --- |
+| Investigate unusual development factors | Flag age-to-age ratios for review and show how excluding the flagged factors together changes projected ultimates. |
+| Test different fitting assumptions | Compare loss development factors across scenarios with explicit averaging, exclusion, and tail settings. |
+| Inspect the input or hand off a review | Render incurred, premium, and age-to-age triangles as Markdown and combine existing tool outputs into a review report. |
+
+[Read the worked example](docs/example-drop-review.md) to see what the tools return. Automatic preparation ahead of the close and the full quarter-on-quarter investigation described above are part of the vision, not features of this checkout. See the [design note](docs/design-note.md) for how the agent and engine fit together.
+
+## Try it on the quarterly example
+
+From the repository root, create a virtual environment with `python -m venv .venv` and activate it using your platform's activation command. The example was verified with Python 3.14.
 
 ```sh
 python -m pip install -r requirements.txt
 python -m harness.cli drop-review --config examples/config_quarterly.yml --candidate-limit 5
 ```
 
-The quarterly example writes a Markdown packet with flagged link ratios and the impact on ultimates of dropping those factors together. No model account is required. High-priority flags are retained even if they exceed `--candidate-limit`.
+The command writes a Markdown review packet and prints its path. No model account is required. The candidate limit is not a hard cap: the tool retains high-priority flags. The reported change in ultimates is for the combined exclusion scenario, not the effect of any one flag.
 
-Run `python -m harness.cli --help` to find LDF comparison, triangle-to-Markdown and final-report commands. See the [tool inventory](harness/tools/README.md) for inputs and output contracts, and [TELOS.md](TELOS.md) for operating principles.
+To try it in chat, open the checkout in an AI workspace, ask it to read [`AGENTS.md`](AGENTS.md), then ask:
 
-## Tests
+> Run the quarterly drop review on the bundled example. Which factors stand out, and how much do projected ultimates change if we exclude the flagged factors together?
+
+The workspace supplies the chat interface; this repository supplies the reserving tools. Run `python -m harness.cli --help` for the available commands, or see the [tool inventory](harness/tools/README.md) for inputs and outputs.
+
+## Development
 
 ```sh
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
-Keep private data and generated reports out of Git. This project does not ship a GUI or run a legacy chat server.
+Read [TELOS.md](TELOS.md) for the project's operating principles. Keep private data, credentials, and generated reports out of Git.
