@@ -1,4 +1,4 @@
-reserving-studio-core==0.1.0
+reserving-studio-core @ https://github.com/Hendrik240298/reserving-studio/releases/download/core-v0.1.0/reserving_studio_core-0.1.0-py3-none-any.whl
 numpy>=1.26,<3
 pandas>=2,<3
 PyYAML>=6,<7
