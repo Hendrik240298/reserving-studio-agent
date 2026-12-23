@@ -3,12 +3,14 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from pathlib import Path
 
-from source.claims_collection import ClaimsCollection
-from source.config_manager import ConfigManager
-from source.input_loader import load_inputs_from_config
-from source.premium_repository import PremiumRepository
-from source.triangle import Triangle
-from source.reserving import Reserving
+from reserving_studio_core import AgentReserving as Reserving
+from reserving_studio_core import (
+    AgentTriangle as Triangle,
+    ClaimsCollection,
+    ConfigManager,
+    PremiumRepository,
+    load_inputs_from_config,
+)
 import logging
 
 import pandas as pd

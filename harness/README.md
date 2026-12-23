@@ -2,7 +2,7 @@
 
 This directory contains the markdown-facing scaffold for the Harness Native Reserving Studio prototype.
 
-The harness is only an orchestration shell. Deterministic `reserving-studio` code, `source.reserving.Reserving`, the core triangle/data-loading path in `source/`, and `chainladder-python` remain the actuarial source of truth.
+The harness is only an orchestration shell. The installed `reserving-studio-core` wheel provides input loading and the deterministic `AgentReserving` and `AgentTriangle` classes. Follow the [installation instructions](../README.md#try-it-on-the-quarterly-example) before running these commands.
 
 ## Supported V1 Workflow
 
@@ -41,7 +41,7 @@ Use `harness/tools/README.md` as the deterministic tool inventory before decidin
 
 - Use deterministic CLI capabilities only.
 - Do not invent reserving calculations.
-- New harness tools may depend on deterministic `source/` core modules, but not legacy GUI/API/chat/session/control-plane modules.
+- New harness tools should use the installed Core API, not Studio GUI or control-plane modules.
 - Do not create or modify skills automatically; only do that when the user explicitly asks.
 - Do not treat the markdown packet as human acceptance or booking approval.
 - If the deterministic command fails, report the failure instead of filling in missing results.

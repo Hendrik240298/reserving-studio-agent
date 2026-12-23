@@ -28,8 +28,10 @@ The public repository contains the reserving tools and review workflows. You can
 
 From the repository root, create a virtual environment with `python -m venv .venv` and activate it using your platform's activation command. The example was verified with Python 3.14.
 
+Obtain the `reserving_studio_core-0.1.0-py3-none-any.whl` built from the corresponding Reserving Studio Core source. The wheel is not published by this change; no Studio checkout is needed to run Agent after installing it. Replace `/path/to/` below with its local location.
+
 ```sh
-python -m pip install -r requirements.txt
+python -m pip install /path/to/reserving_studio_core-0.1.0-py3-none-any.whl -r requirements.txt
 python -m harness.cli drop-review --config examples/config_quarterly.yml --candidate-limit 5
 ```
 
@@ -44,7 +46,7 @@ The workspace supplies the chat interface; this repository supplies the reservin
 ## Development
 
 ```sh
-python -m pip install -r requirements-dev.txt
+python -m pip install /path/to/reserving_studio_core-0.1.0-py3-none-any.whl -r requirements-dev.txt
 python -m pytest -q
 ```
 

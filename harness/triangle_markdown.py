@@ -7,11 +7,13 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from source.claims_collection import ClaimsCollection
-from source.config_manager import ConfigManager
-from source.input_loader import load_inputs_from_config
-from source.premium_repository import PremiumRepository
-from source.triangle import Triangle
+from reserving_studio_core import (
+    AgentTriangle as Triangle,
+    ClaimsCollection,
+    ConfigManager,
+    PremiumRepository,
+    load_inputs_from_config,
+)
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]

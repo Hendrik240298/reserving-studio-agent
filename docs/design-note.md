@@ -18,4 +18,4 @@ The project ships Python commands, tool contracts, and review playbooks. An AI c
 
 You can run a drop review on the bundled quarterly example, compare fitted development factors across explicit scenarios, render triangles as Markdown, and assemble existing evidence into a final report. The [example packet](example-drop-review.md) comes from an actual drop-review run. Enterprise connectors and live claim-level investigations are not part of this public demo.
 
-A shared `reserving-studio-core` is planned, not a dependency of this checkout. Until the numerical behavior is reconciled across consumers, this repo retains its own headless engine so the example remains reproducible.
+This checkout uses the installed `reserving-studio-core` wheel and explicitly selects its Agent calculation policy. Core also ships the separate Studio policy; it is not substituted for Agent's. The quarterly regression fixture checks raw results and fitted factors before and after the same candidate exclusions.
