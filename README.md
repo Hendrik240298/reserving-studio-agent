@@ -1,6 +1,8 @@
 # Reserving Studio Agent: An AI agent for actuarial reserving
 
-**The vision is to give actuaries everything they need to make reserving decisions they can stand behind.**
+**The vision is to help actuaries make reserving decisions with a clearer view of which assumptions matter and what they imply.**
+
+AI helps actuaries explore those implications by running scenarios with reproducible actuarial tools and bringing the results together for comparison.
 
 Routine work should already be done when the actuary needs it. AI and automation should prepare the evidence, run the established checks, and bring the results directly to the actuary. **The actuary decides where to dig deeper. The agent brings them the evidence and analysis to do it.**
 
